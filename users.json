@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1,
+    "email": "student@uni.edu",
+    "password": "123",
+    "name": "Sampreeth T A",
+    "role": "student"
+  },
+  {
+    "id": 2,
+    "email": "admin@uni.edu",
+    "password": "admin",
+    "name": "System Admin",
+    "role": "admin"
+  },
+  {
+    "id": 3,
+    "email": "teacher@uni.edu",
+    "password": "teach",
+    "name": "Prof. Sarah",
+    "role": "teacher"
+  },
+
+  {
+    "id": 4,
+    "email": "student2@uni.edu",
+    "password": "123",
+    "name": "Rishi",
+    "role": "student"
+  }
+]
