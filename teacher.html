@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Portal | Uni Connect</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Teacher Specific Styles */
+        .timetable-grid {
+            display: grid;
+            grid-template-columns: 100px repeat(5, 1fr); /* Time + 5 Days */
+            gap: 1rem;
+            margin-top: 1rem;
+            overflow-x: auto;
+        }
+        .time-col { font-weight: bold; color: var(--text-muted); padding-top: 1rem; }
+        .class-block {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+            min-height: 80px;
+        }
+        .class-block.break { border-color: #cbd5e1; background: #f8fafc; color: #94a3b8; }
+        
+        /* Student Table */
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .data-table th { text-align: left; padding: 1rem; border-bottom: 2px solid #e2e8f0; color: var(--text-muted); font-size: 0.85rem; }
+        .data-table td { padding: 1rem; border-bottom: 1px solid #f1f5f9; }
+        .data-table tr:hover { background: rgba(0,0,0,0.02); }
+        .status-pass { color: var(--success); font-weight: 600; }
+        .status-fail { color: var(--danger); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <nav class="sidebar">
+            <div class="brand">Uni<span>Connect</span></div>
+            <div style="font-size: 0.8rem; margin-top: -2rem; margin-bottom: 2rem; opacity: 0.7;">STAFF PORTAL</div>
+            
+            <div class="nav-group">
+                <a href="#" class="nav-link active" onclick="switchView('dashboard')"><span>📊</span> Dashboard</a>
+                <a href="#" class="nav-link" onclick="switchView('timetable')"><span>📅</span> My Timetable</a>
+                <a href="#" class="nav-link" onclick="switchView('performance')"><span>📈</span> Class Performance</a>
+                <a href="#" class="nav-link" onclick="switchView('students')"><span>🎓</span> Student Directory</a>
+            </div>
+
+            <div style="margin-top: auto; padding-top: 2rem;">
+                <button onclick="logout()" style="background: transparent; border: 1px solid #94a3b8; color: #64748b; width: 100%; padding: 0.8rem; border-radius: 8px; cursor: pointer;">
+                    Sign Out
+                </button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h2 id="page-header" class="page-title">Instructor Dashboard</h2>
+                <div class="user-profile">
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; font-size: 0.9rem;">Prof. Albert John</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Department of CS</div>
+                    </div>
+                    <div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706);">SJ</div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+
+                <section id="dashboard" class="view-section">
+                    <div class="grid-4" style="margin-bottom: 2rem;">
+                        <div class="card">
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Total Students</div>
+                            <div style="font-size: 2rem; font-weight: 800; color: var(--primary);">142</div>
+                        </div>
+                        <div class="card">
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Upcoming Class</div>
+                            <div style="font-size: 1.2rem; font-weight: 700; margin-top: 5px;">Data Structures</div>
+                            <small>Starts in 15 mins • Room 302</small>
+                        </div>
+                        <div class="card">
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Assignments to Grade</div>
+                            <div style="font-size: 2rem; font-weight: 800; color: var(--warning);">28</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3>Quick Actions</h3>
+                            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                                <button class="btn">+ Create Assignment</button>
+                                <button class="btn" style="background: white; border: 1px solid #ddd; color: #333;">Post Announcement</button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3>Department News</h3>
+                            <p class="text-muted" style="margin-top: 0.5rem;">Faculty meeting scheduled for Friday at 2:00 PM regarding the new curriculum.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="timetable" class="view-section hidden">
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3>Weekly Schedule</h3>
+                            <button class="btn" style="padding: 0.4rem 1rem; font-size: 0.8rem;">Edit Schedule</button>
+                        </div>
+
+                        <div class="timetable-grid">
+                            <div></div>
+                            <div style="font-weight: bold; text-align: center;">Mon</div>
+                            <div style="font-weight: bold; text-align: center;">Tue</div>
+                            <div style="font-weight: bold; text-align: center;">Wed</div>
+                            <div style="font-weight: bold; text-align: center;">Thu</div>
+                            <div style="font-weight: bold; text-align: center;">Fri</div>
+
+                            <div class="time-col">09:00 AM</div>
+                            <div class="class-block"><strong>CS101</strong><br>Intro to Java<br>Room 101</div>
+                            <div class="class-block"><strong>CS101</strong><br>Intro to Java<br>Room 101</div>
+                            <div class="class-block break">Office Hours</div>
+                            <div class="class-block"><strong>CS101</strong><br>Intro to Java<br>Room 101</div>
+                            <div class="class-block break">Research</div>
+
+                            <div class="time-col">11:00 AM</div>
+                            <div class="class-block break">Grading</div>
+                            <div class="class-block"><strong>CS202</strong><br>Data Structures<br>Room 304</div>
+                            <div class="class-block"><strong>CS202</strong><br>Data Structures<br>Room 304</div>
+                            <div class="class-block break">Meeting</div>
+                            <div class="class-block"><strong>CS202</strong><br>Data Structures<br>Room 304</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="performance" class="view-section hidden">
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3 style="margin-bottom: 1rem;">Average Class Grades</h3>
+                            <canvas id="classChart"></canvas>
+                        </div>
+                        <div class="card">
+                            <h3 style="margin-bottom: 1rem;">Attendance Overview</h3>
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <strong>CS101 - Java</strong>
+                                    <span>92% Present</span>
+                                </div>
+                                <div style="background: #e2e8f0; height: 8px; border-radius: 4px;">
+                                    <div style="background: var(--success); width: 92%; height: 100%; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <strong>CS202 - Data Structures</strong>
+                                    <span>78% Present</span>
+                                </div>
+                                <div style="background: #e2e8f0; height: 8px; border-radius: 4px;">
+                                    <div style="background: var(--warning); width: 78%; height: 100%; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="students" class="view-section hidden">
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3>Student Performance List</h3>
+                            <input type="text" placeholder="Search student..." style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 6px;">
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Roll No</th>
+                                    <th>Class</th>
+                                    <th>Attendance</th>
+                                    <th>Avg Score</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Rishi U Shetty</td>
+                                    <td>CS21001</td>
+                                    <td>CS202</td>
+                                    <td>95%</td>
+                                    <td>88/100</td>
+                                    <td class="status-pass">Good</td>
+                                    <td><button class="btn" style="padding: 0.2rem 0.5rem; font-size: 0.7rem;">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Sumukha S</td>
+                                    <td>CS21002</td>
+                                    <td>CS202</td>
+                                    <td>82%</td>
+                                    <td>94/100</td>
+                                    <td class="status-pass">Excellent</td>
+                                    <td><button class="btn" style="padding: 0.2rem 0.5rem; font-size: 0.7rem;">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Tanay R</td>
+                                    <td>CS21003</td>
+                                    <td>CS101</td>
+                                    <td>65%</td>
+                                    <td>55/100</td>
+                                    <td class="status-fail">At Risk</td>
+                                    <td><button class="btn" style="padding: 0.2rem 0.5rem; font-size: 0.7rem; background: var(--danger);">Message</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Sampreeth T A</td>
+                                    <td>CS21002</td>
+                                    <td>CS202</td>
+                                    <td>82%</td>
+                                    <td>94/100</td>
+                                    <td class="status-pass">Excellent</td>
+                                    <td><button class="btn" style="padding: 0.2rem 0.5rem; font-size: 0.7rem;">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const role = localStorage.getItem('uniRole');
+            // Security check
+            if (role !== 'teacher') {
+                // If they are not a teacher, send them back to login or student hub
+                if(role === 'student') window.location.href = 'hub.html';
+                else window.location.href = 'login.html';
+            }
+            switchView('dashboard');
+        });
+
+        function switchView(viewId) {
+            // Hide all
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            // Show target
+            const target = document.getElementById(viewId);
+            if(target) target.classList.remove('hidden');
+
+            // Update Header
+            const titles = {
+                'dashboard': 'Instructor Dashboard',
+                'timetable': 'My Weekly Schedule',
+                'performance': 'Class Analytics',
+                'students': 'Student Directory'
+            };
+            document.getElementById('page-header').innerText = titles[viewId] || 'Dashboard';
+
+            // Sidebar Active State
+            document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+            const activeLink = Array.from(document.querySelectorAll('.nav-link')).find(l => l.getAttribute('onclick').includes(viewId));
+            if(activeLink) activeLink.classList.add('active');
+
+            // Trigger Chart if performance view
+            if(viewId === 'performance') renderTeacherChart();
+        }
+
+        function logout() {
+            localStorage.removeItem('uniRole');
+            window.location.href = 'login.html';
+        }
+
+        function renderTeacherChart() {
+            const canvas = document.getElementById('classChart');
+            if(!canvas || canvas.getAttribute('data-drawn')) return;
+            
+            const ctx = canvas.getContext('2d');
+            // DPI Fix
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+
+            const labels = ['CS101', 'CS202', 'CS301', 'SE400'];
+            const data = [78, 65, 85, 92]; // Class Averages
+            const barW = 50;
+            const startX = 50;
+            const startY = 180;
+
+            labels.forEach((l, i) => {
+                const x = startX + i * 80;
+                const h = (data[i]/100)*150;
+                
+                // Color based on performance
+                ctx.fillStyle = data[i] < 70 ? '#ef4444' : '#6366f1';
+                
+                ctx.fillRect(x, startY - h, barW, h);
+                ctx.fillStyle = '#333';
+                ctx.fillText(l, x + 10, startY + 20);
+                
+                // Draw score on top
+                ctx.fillStyle = '#666';
+                ctx.fillText(data[i] + '%', x + 10, startY - h - 5);
+            });
+            canvas.setAttribute('data-drawn', 'true');
+        }
+    </script>
+</body>
+</html>

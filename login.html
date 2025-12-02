@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Uni Connect Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- Login Page Specific Styles --- */
+        
+        body {
+            /* Vibrant Animated Gradient Background */
+            background: linear-gradient(-45deg, #6366f1, #ec4899, #3b82f6, #8b5cf6);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 1rem; /* Prevent edge touching on mobile */
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Centered Card */
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 3.5rem;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        /* Typography */
+        h1 { 
+            font-weight: 800; 
+            color: #1f2937; 
+            margin-bottom: 0.5rem; 
+            font-size: 2rem;
+        }
+        .subtitle { 
+            color: #6b7280; 
+            margin-bottom: 2.5rem; 
+            font-size: 0.95rem;
+        }
+
+        /* Role Selector Grid */
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .role-option {
+            background: #f3f4f6;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 1rem 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .role-option:hover {
+            background: #e5e7eb;
+            transform: translateY(-2px);
+        }
+
+        .role-option.active {
+            background: #eef2ff;
+            border-color: #6366f1; /* Primary Color */
+            color: #6366f1;
+        }
+        
+        .role-icon { font-size: 1.5rem; }
+        .role-label { font-size: 0.8rem; font-weight: 700; }
+
+        /* Modern Inputs */
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .styled-input {
+            width: 100%;
+            padding: 1rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            background: white;
+        }
+
+        .styled-input:focus {
+            border-color: #6366f1;
+        }
+
+        .floating-label {
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            color: #9ca3af;
+            pointer-events: none;
+            transition: 0.2s ease all;
+            background: white;
+            padding: 0 4px;
+        }
+
+        /* Move label up on focus or valid content */
+        .styled-input:focus ~ .floating-label,
+        .styled-input:valid ~ .floating-label {
+            top: -0.6rem;
+            font-size: 0.8rem;
+            color: #6366f1;
+            font-weight: 600;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #111827; /* Dark button for contrast */
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            background: #000;
+        }
+
+        /* Back Link */
+        .back-nav {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: #6b7280;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .back-nav:hover { color: #111827; }
+
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <a href="index.html" class="back-nav">← Back</a>
+
+        <h1>Hello Again!</h1>
+        <p class="subtitle">Choose your role to enter the hub.</p>
+
+        <form onsubmit="handleLogin(event)">
+            
+            <div class="role-grid">
+                <div class="role-option active" onclick="selectRole('student', this)">
+                    <span class="role-icon">🎓</span>
+                    <span class="role-label">Student</span>
+                </div>
+                <div class="role-option" onclick="selectRole('teacher', this)">
+                    <span class="role-icon">🧑‍🏫</span>
+                    <span class="role-label">Teacher</span>
+                </div>
+                <div class="role-option" onclick="selectRole('admin', this)">
+                    <span class="role-icon">⚡</span>
+                    <span class="role-label">Admin</span>
+                </div>
+            </div>
+
+            <div class="input-wrapper">
+                <input type="email" class="styled-input" required>
+                <label class="floating-label">Email Address</label>
+            </div>
+
+            <div class="input-wrapper">
+                <input type="password" class="styled-input" required>
+                <label class="floating-label">Password</label>
+            </div>
+
+            <button type="submit" class="submit-btn">Sign In</button>
+        </form>
+    </div>
+
+    <script>
+        let selectedRole = 'student';
+
+        function selectRole(role, element) {
+            selectedRole = role;
+            // Clear all
+            document.querySelectorAll('.role-option').forEach(el => el.classList.remove('active'));
+            // Set active
+            element.classList.add('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            
+            // Interaction Feedback
+            btn.innerText = "Verifying...";
+            btn.style.opacity = "0.8";
+
+            localStorage.setItem('uniRole', selectedRole);
+
+            setTimeout(() => {
+    btn.innerText = "Redirecting...";
+    btn.style.background = "#10b981"; // Success Green
+    
+    setTimeout(() => {
+        // --- UPDATED REDIRECT LOGIC ---
+        if (selectedRole === 'teacher') {
+            window.location.href = 'teacher.html';
+        } else if (selectedRole === 'admin') {
+            window.location.href = 'admin.html'; // Now redirects to the new page
+        } else {
+            window.location.href = 'hub.html';
+        }
+    }, 500);
+}, 800);
+        }
+    </script>
+</body>
+</html>
